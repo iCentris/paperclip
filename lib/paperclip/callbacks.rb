@@ -23,7 +23,9 @@ module Paperclip
       private
 
       def callback_terminator
-        if ::ActiveSupport::VERSION::STRING >= '4.1'
+        if ::ActiveSupport::VERSION::MAJOR >= 5
+          lambda { |target, result_lambda| result_lambda.call == false }
+        elsif ::ActiveSupport::VERSION::STRING >= '4.1'
           lambda { |target, result| result == false }
         else
           'result == false'
